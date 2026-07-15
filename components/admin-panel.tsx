@@ -167,17 +167,17 @@ export function AdminPanel() {
   };
 
   if (authLoading) {
-    return <div className="min-h-screen bg-white px-4 py-16 text-center text-slate-600">Loading admin panel...</div>;
+    return <div className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,rgba(26,54,20,0.08),transparent_28%),linear-gradient(180deg,#ffffff,#f7f4ee)] px-4 text-center text-slate-600">Loading admin panel...</div>;
   }
 
   if (!isFirebaseConfigured() || !auth || !db) {
     return (
-      <main className="min-h-screen bg-white px-4 py-10 text-slate-950 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl rounded-[2rem] border border-black/5 bg-forest-900 p-8 text-white shadow-soft">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-white/70">Admin setup</p>
-          <h1 className="mt-3 text-4xl font-semibold">Firebase configuration is required.</h1>
-          <p className="mt-4 max-w-2xl text-white/80">Set the Firebase environment variables for Auth and Firestore to enable the protected admin route and product CRUD.</p>
-          <div className="mt-6 rounded-3xl bg-white/10 p-5 text-sm leading-7 text-white/90">
+      <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(26,54,20,0.08),transparent_28%),linear-gradient(180deg,#ffffff,#f7f4ee)] px-4 py-10 text-slate-950 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl rounded-[2.25rem] border border-white/70 bg-white/90 p-8 shadow-[0_24px_70px_rgba(17,17,17,0.10)] backdrop-blur">
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-forest-900">Admin setup</p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-slate-950">Firebase configuration is required.</h1>
+          <p className="mt-4 max-w-2xl text-slate-600">Set the Firebase environment variables for Auth and Firestore to enable the protected admin route and product CRUD.</p>
+          <div className="mt-6 rounded-[1.75rem] bg-forest-900 p-5 text-sm leading-7 text-white/90 shadow-[0_16px_40px_rgba(26,54,20,0.18)]">
             <p>Required variables:</p>
             <p>NEXT_PUBLIC_FIREBASE_API_KEY</p>
             <p>NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN</p>
@@ -192,37 +192,42 @@ export function AdminPanel() {
 
   if (!currentUser) {
     return (
-      <main className="min-h-screen bg-white px-4 py-10 text-slate-950 sm:px-6 lg:px-8">
+      <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(26,54,20,0.09),transparent_26%),linear-gradient(180deg,#ffffff,#f7f4ee)] px-4 py-10 text-slate-950 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <section className="rounded-[2rem] bg-forest-900 p-8 text-white shadow-soft">
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-white/70">Protected route</p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight">SahebjanjPlants Admin</h1>
-            <p className="mt-4 max-w-xl text-white/80">Sign in with Firebase Email/Password Authentication to manage the nursery catalog, compress uploads under 200KB, and publish plant listings to Firestore.</p>
-            <div className="mt-8 grid gap-3 text-sm text-white/80 sm:grid-cols-2">
+          <section className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-forest-950 via-forest-900 to-forest-800 p-8 text-white shadow-[0_24px_70px_rgba(26,54,20,0.18)]">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.06),transparent_30%)]" />
+            <div className="relative">
+              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-white/70">Protected route</p>
+              <h1 className="mt-4 text-4xl font-semibold tracking-tight">SahebjanjPlants Admin</h1>
+              <p className="mt-4 max-w-xl text-white/80">Sign in with Firebase Email/Password Authentication to manage the nursery catalog, compress uploads under 200KB, and publish plant listings to Firestore.</p>
+            </div>
+            <div className="relative mt-8 grid gap-3 text-sm text-white/80 sm:grid-cols-2">
               {['Mobile-friendly dashboard', 'Firestore collection: plants', 'Image compression before save', 'WhatsApp-first storefront sync'].map((item) => (
-                <div key={item} className="rounded-2xl bg-white/10 p-4">{item}</div>
+                <div key={item} className="rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur">{item}</div>
               ))}
             </div>
           </section>
 
-          <section className="rounded-[2rem] border border-black/5 bg-white p-8 shadow-soft">
+          <section className="rounded-[2.25rem] border border-white/70 bg-white p-8 shadow-[0_24px_70px_rgba(17,17,17,0.10)]">
             <div className="flex items-center gap-3 text-forest-900">
-              <Shield className="h-6 w-6" />
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-forest-900 text-white shadow-[0_14px_30px_rgba(26,54,20,0.18)]">
+                <Shield className="h-6 w-6" />
+              </span>
               <p className="text-sm font-semibold uppercase tracking-[0.3em]">Admin login</p>
             </div>
-            <h2 className="mt-4 text-3xl font-semibold text-slate-950">Welcome back</h2>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950">Welcome back</h2>
             <p className="mt-2 text-slate-600">Use your Firebase admin credentials to continue.</p>
             <form onSubmit={handleLogin} className="mt-6 space-y-4">
               <label className="block space-y-2 text-sm font-medium text-slate-800">
                 Email
-                <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" required className="w-full rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-forest-900" />
+                <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" required className="w-full rounded-2xl border border-black/10 bg-slate-50 px-4 py-3 outline-none transition focus:border-forest-900 focus:bg-white" />
               </label>
               <label className="block space-y-2 text-sm font-medium text-slate-800">
                 Password
-                <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" required className="w-full rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-forest-900" />
+                <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" required className="w-full rounded-2xl border border-black/10 bg-slate-50 px-4 py-3 outline-none transition focus:border-forest-900 focus:bg-white" />
               </label>
               {authError ? <p className="text-sm text-rose-600">{authError}</p> : null}
-              <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-950">
+              <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-forest-900 to-forest-800 px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(26,54,20,0.18)] transition hover:-translate-y-0.5 hover:from-slate-950 hover:to-forest-900">
                 <LogIn className="h-4 w-4" />
                 Sign in
               </button>
@@ -234,15 +239,15 @@ export function AdminPanel() {
   }
 
   return (
-    <main className="min-h-screen bg-white px-4 py-6 text-slate-950 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(26,54,20,0.08),transparent_26%),linear-gradient(180deg,#ffffff,#f7f4ee)] px-4 py-6 text-slate-950 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <header className="flex flex-col gap-4 rounded-[2rem] border border-black/5 bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between">
+        <header className="flex flex-col gap-4 rounded-[2.25rem] border border-white/70 bg-white/90 p-5 shadow-[0_20px_60px_rgba(17,17,17,0.08)] backdrop-blur sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-forest-900">Protected dashboard</p>
-            <h1 className="mt-2 text-3xl font-semibold">Plant inventory manager</h1>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight">Plant inventory manager</h1>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => auth && signOut(auth)} className="inline-flex items-center gap-2 rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-black/5">
+            <button type="button" onClick={() => auth && signOut(auth)} className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-black/5">
               <LogOut className="h-4 w-4" />
               Sign out
             </button>
@@ -250,44 +255,44 @@ export function AdminPanel() {
         </header>
 
         <section className="mt-6 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-[1.75rem] bg-forest-900 p-5 text-white shadow-soft">
+          <div className="rounded-[1.75rem] bg-gradient-to-br from-forest-950 to-forest-800 p-5 text-white shadow-[0_18px_45px_rgba(26,54,20,0.18)]">
             <p className="text-sm uppercase tracking-[0.3em] text-white/70">Products</p>
             <h2 className="mt-3 text-4xl font-semibold">{plants.length}</h2>
           </div>
-          <div className="rounded-[1.75rem] border border-black/5 bg-white p-5 shadow-soft">
+          <div className="rounded-[1.75rem] border border-white/70 bg-white p-5 shadow-[0_18px_45px_rgba(17,17,17,0.08)]">
             <p className="text-sm uppercase tracking-[0.3em] text-forest-900">Categories</p>
             <h2 className="mt-3 text-4xl font-semibold text-slate-950">{navigationCategories.length}</h2>
           </div>
-          <div className="rounded-[1.75rem] border border-black/5 bg-white p-5 shadow-soft">
+          <div className="rounded-[1.75rem] border border-white/70 bg-white p-5 shadow-[0_18px_45px_rgba(17,17,17,0.08)]">
             <p className="text-sm uppercase tracking-[0.3em] text-forest-900">Upload rule</p>
             <h2 className="mt-3 text-2xl font-semibold text-slate-950">Images compressed under 200KB</h2>
           </div>
         </section>
 
         <section className="mt-6 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-          <form onSubmit={handleSave} className="rounded-[2rem] border border-black/5 bg-white p-6 shadow-soft">
+          <form onSubmit={handleSave} className="rounded-[2.25rem] border border-white/70 bg-white p-6 shadow-[0_20px_60px_rgba(17,17,17,0.08)]">
             <div className="flex items-center gap-3">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-forest-900 text-white">
+              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-forest-900 to-forest-800 text-white shadow-[0_14px_30px_rgba(26,54,20,0.18)]">
                 <Plus className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.3em] text-forest-900">{editingPlant ? 'Edit plant' : 'Add product'}</p>
-                <h2 className="mt-1 text-2xl font-semibold text-slate-950">{editingPlant ? 'Update catalog item' : 'Create a new product listing'}</h2>
+                <h2 className="mt-1 text-2xl font-semibold tracking-tight text-slate-950">{editingPlant ? 'Update catalog item' : 'Create a new product listing'}</h2>
               </div>
             </div>
 
             <div className="mt-6 grid gap-4">
               <label className="space-y-2 text-sm font-medium text-slate-800">
                 Name
-                <input value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} required className="w-full rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-forest-900" />
+                <input value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} required className="w-full rounded-2xl border border-black/10 bg-slate-50 px-4 py-3 outline-none transition focus:border-forest-900 focus:bg-white" />
               </label>
               <label className="space-y-2 text-sm font-medium text-slate-800">
                 Price
-                <input value={form.price} onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))} type="number" min="1" required className="w-full rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-forest-900" />
+                <input value={form.price} onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))} type="number" min="1" required className="w-full rounded-2xl border border-black/10 bg-slate-50 px-4 py-3 outline-none transition focus:border-forest-900 focus:bg-white" />
               </label>
               <label className="space-y-2 text-sm font-medium text-slate-800">
                 Category
-                <select value={form.category} onChange={(event) => setForm((current) => ({ ...current, category: event.target.value as PlantCategory }))} className="w-full rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-forest-900">
+                <select value={form.category} onChange={(event) => setForm((current) => ({ ...current, category: event.target.value as PlantCategory }))} className="w-full rounded-2xl border border-black/10 bg-slate-50 px-4 py-3 outline-none transition focus:border-forest-900 focus:bg-white">
                   {navigationCategories.map((category) => (
                     <option key={category} value={category}>{category}</option>
                   ))}
@@ -295,7 +300,7 @@ export function AdminPanel() {
               </label>
               <label className="space-y-2 text-sm font-medium text-slate-800">
                 Image upload
-                <div className="rounded-2xl border border-dashed border-black/15 bg-forest-900/5 p-4">
+                <div className="rounded-2xl border border-dashed border-black/15 bg-gradient-to-r from-forest-900/5 to-white p-4">
                   <input type="file" accept="image/*" onChange={handleImageChange} className="w-full text-sm text-slate-700" />
                   <p className="mt-2 text-xs text-slate-500">The selected image will be compressed and saved directly in Firestore as a data URL.</p>
                 </div>
@@ -306,7 +311,7 @@ export function AdminPanel() {
             {successMessage ? <p className="mt-4 text-sm text-emerald-600">{successMessage}</p> : null}
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-forest-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-950 disabled:cursor-not-allowed disabled:opacity-70">
+              <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-forest-900 to-forest-800 px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(26,54,20,0.18)] transition hover:-translate-y-0.5 hover:from-slate-950 hover:to-forest-900 disabled:cursor-not-allowed disabled:opacity-70">
                 <Upload className="h-4 w-4" />
                 {saving ? 'Saving...' : editingPlant ? 'Update product' : 'Add product'}
               </button>
@@ -318,14 +323,14 @@ export function AdminPanel() {
             </div>
           </form>
 
-          <section className="rounded-[2rem] border border-black/5 bg-white p-6 shadow-soft">
+          <section className="rounded-[2.25rem] border border-white/70 bg-white p-6 shadow-[0_20px_60px_rgba(17,17,17,0.08)]">
             <div className="flex items-center gap-3">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-forest-900/10 text-forest-900">
                 <ImageIcon className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.3em] text-forest-900">Inventory</p>
-                <h2 className="mt-1 text-2xl font-semibold text-slate-950">All plants in Firestore</h2>
+                <h2 className="mt-1 text-2xl font-semibold tracking-tight text-slate-950">All plants in Firestore</h2>
               </div>
             </div>
 
@@ -341,7 +346,7 @@ export function AdminPanel() {
                 </thead>
                 <tbody>
                   {plants.map((plant) => (
-                    <tr key={plant.id} className="rounded-3xl bg-forest-900/5 align-middle">
+                    <tr key={plant.id} className="rounded-3xl bg-gradient-to-r from-forest-900/5 via-white to-white align-middle shadow-sm">
                       <td className="rounded-l-3xl px-4 py-3">
                         <div className="flex items-center gap-3">
                           <img src={plant.imageUrl} alt={plant.name} className="h-12 w-12 rounded-2xl object-cover" />
@@ -355,11 +360,11 @@ export function AdminPanel() {
                       <td className="px-4 py-3 text-sm font-semibold text-slate-950">₹{plant.price}</td>
                       <td className="rounded-r-3xl px-4 py-3">
                         <div className="flex gap-2">
-                          <button type="button" onClick={() => handleEdit(plant)} className="inline-flex items-center gap-2 rounded-full border border-black/10 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-white">
+                          <button type="button" onClick={() => handleEdit(plant)} className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-white">
                             <Pencil className="h-3.5 w-3.5" />
                             Edit
                           </button>
-                          <button type="button" onClick={() => handleDelete(plant)} className="inline-flex items-center gap-2 rounded-full border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50">
+                          <button type="button" onClick={() => handleDelete(plant)} className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white px-3 py-2 text-xs font-semibold text-rose-600 shadow-sm transition hover:-translate-y-0.5 hover:bg-rose-50">
                             <Trash2 className="h-3.5 w-3.5" />
                             Delete
                           </button>

@@ -92,38 +92,45 @@ export function StorefrontApp() {
 
   return (
     <main className="min-h-screen bg-white text-slate-950">
-      <div className="sticky top-0 z-50 border-b border-forest-900/10 bg-forest-900 px-4 py-2 text-center text-sm font-medium text-white shadow-sm">
-        🌱 Secure Packaging | Fast Delivery
+      <div className="sticky top-0 z-50 border-b border-white/10 bg-gradient-to-r from-forest-950 via-forest-900 to-forest-800 px-3 py-2 text-center text-[11px] font-medium leading-5 text-white shadow-[0_10px_30px_rgba(26,54,20,0.22)] sm:px-4 sm:text-sm">
+        <span className="inline-flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_0_6px_rgba(167,243,208,0.14)]" />
+          🌱 Secure Packaging | Fast Delivery | Sahibganj&apos;s Favorite Plant Nursery
+        </span>
       </div>
 
-      <header className="sticky top-10 z-40 border-b border-black/5 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
-          <div className="hidden items-center gap-2 text-sm text-slate-700 md:flex">
-            <PhoneCall className="h-4 w-4 text-forest-900" />
-            <span>+91 6204007037</span>
+      <header className="sticky top-10 z-40 border-b border-black/5 bg-white/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-4 lg:px-8">
+          <div className="hidden items-center gap-2 rounded-full border border-black/5 bg-white px-4 py-2 text-sm text-slate-700 shadow-sm md:flex">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-forest-900 text-white shadow-[0_10px_20px_rgba(26,54,20,0.18)]">
+              <PhoneCall className="h-4 w-4" />
+            </span>
+            <span className="font-medium">+91 6204007037</span>
           </div>
 
-          <button type="button" onClick={scrollToProducts} className="display-font flex items-center gap-2 text-2xl font-semibold tracking-tight text-forest-900 md:mx-auto">
-            <Flower2 className="h-7 w-7" />
+          <button type="button" onClick={scrollToProducts} className="display-font flex items-center gap-2 text-lg font-semibold tracking-tight text-forest-900 md:mx-auto md:gap-3 md:text-2xl">
+            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-forest-900 text-white shadow-[0_14px_30px_rgba(26,54,20,0.22)] sm:h-11 sm:w-11">
+              <Flower2 className="h-5 w-5 sm:h-6 sm:w-6" />
+            </span>
             <span>SahebjanjPlants</span>
           </button>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <button type="button" onClick={focusSearch} className="grid h-10 w-10 place-items-center rounded-full border border-black/10 text-slate-700 transition hover:border-forest-900 hover:text-forest-900" aria-label="Search plants">
-              <Search className="h-5 w-5" />
+            <button type="button" onClick={focusSearch} className="grid h-9 w-9 place-items-center rounded-full border border-black/10 bg-white text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-forest-900 hover:text-forest-900 sm:h-10 sm:w-10" aria-label="Search plants">
+              <Search className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
-            <a href="/admin" className="grid h-10 w-10 place-items-center rounded-full border border-black/10 text-slate-700 transition hover:border-forest-900 hover:text-forest-900" aria-label="Admin login">
-              <UserRound className="h-5 w-5" />
+            <a href="/admin" className="grid h-9 w-9 place-items-center rounded-full border border-black/10 bg-white text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-forest-900 hover:text-forest-900 sm:h-10 sm:w-10" aria-label="Admin login">
+              <UserRound className="h-4 w-4 sm:h-5 sm:w-5" />
             </a>
-            <button type="button" onClick={() => setCartOpen(true)} className="relative grid h-10 w-10 place-items-center rounded-full border border-black/10 text-slate-700 transition hover:border-forest-900 hover:text-forest-900" aria-label="Open cart">
-              <ShoppingCart className="h-5 w-5" />
+            <button type="button" onClick={() => setCartOpen(true)} className="relative grid h-9 w-9 place-items-center rounded-full border border-black/10 bg-white text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-forest-900 hover:text-forest-900 sm:h-10 sm:w-10" aria-label="Open cart">
+              <ShoppingCart className="h-4 w-4 sm:h-5 sm:w-5" />
               {itemCount > 0 ? <span className="absolute -right-1 -top-1 rounded-full bg-forest-900 px-1.5 py-0.5 text-[10px] font-semibold text-white">{itemCount}</span> : null}
             </button>
           </div>
         </div>
       </header>
 
-      <nav className="border-b border-black/5 bg-white">
+      <nav className="border-b border-black/5 bg-white/95">
         <div className="mx-auto max-w-7xl overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex min-w-max items-center gap-2 text-sm font-medium text-slate-700">
             {navigationCategories.map((category) => (
@@ -144,31 +151,31 @@ export function StorefrontApp() {
       </nav>
 
       <section className="mx-auto max-w-7xl px-4 pb-2 pt-6 sm:px-6 lg:px-8">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-3xl border border-black/5 bg-white p-4 shadow-sm">
-            <p className="text-xs uppercase tracking-[0.28em] text-forest-900">Tagline</p>
-            <p className="mt-2 text-lg font-semibold text-slate-950">Sahibganj&apos;s Most Affordable &amp; Premium Plant Nursery.</p>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="rounded-[1.75rem] border border-white/60 bg-white p-4 shadow-[0_18px_45px_rgba(17,17,17,0.08)] ring-1 ring-black/5 sm:p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-forest-900">Tagline</p>
+            <p className="mt-3 text-base font-semibold leading-7 text-slate-950 sm:text-lg">Sahibganj&apos;s Most Affordable &amp; Premium Plant Nursery.</p>
           </div>
-          <div className="rounded-3xl border border-black/5 bg-white p-4 shadow-sm">
-            <p className="text-xs uppercase tracking-[0.28em] text-forest-900">Address</p>
-            <p className="mt-2 text-base text-slate-800">Rashul Pur Dahala, Ward Number 5, Sahibganj, Jharkhand 816109.</p>
+          <div className="rounded-[1.75rem] border border-white/60 bg-gradient-to-br from-white to-forest-900/5 p-4 shadow-[0_18px_45px_rgba(17,17,17,0.08)] ring-1 ring-black/5 sm:p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-forest-900">Address</p>
+            <p className="mt-3 text-sm leading-7 text-slate-800 sm:text-base">Rashul Pur Dahala, Ward Number 5, Sahibganj, Jharkhand 816109.</p>
           </div>
-          <div className="rounded-3xl border border-black/5 bg-white p-4 shadow-sm">
-            <p className="text-xs uppercase tracking-[0.28em] text-forest-900">Delivery</p>
-            <p className="mt-2 text-base text-slate-800">₹30 below ₹150, free delivery above that for Sahibganj orders.</p>
+          <div className="rounded-[1.75rem] border border-white/60 bg-gradient-to-br from-white to-amber-50 p-4 shadow-[0_18px_45px_rgba(17,17,17,0.08)] ring-1 ring-black/5 sm:p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-forest-900">Delivery</p>
+            <p className="mt-3 text-sm leading-7 text-slate-800 sm:text-base">₹30 below ₹150, free delivery above that for Sahibganj orders.</p>
           </div>
-          <div className="rounded-3xl border border-black/5 bg-white p-4 shadow-sm">
-            <p className="text-xs uppercase tracking-[0.28em] text-forest-900">Cash on Delivery</p>
-            <p className="mt-2 text-base text-slate-800">No online payment gateway. Checkout continues through WhatsApp.</p>
+          <div className="rounded-[1.75rem] border border-white/60 bg-gradient-to-br from-white to-emerald-50 p-4 shadow-[0_18px_45px_rgba(17,17,17,0.08)] ring-1 ring-black/5 sm:p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-forest-900">Cash on Delivery</p>
+            <p className="mt-3 text-sm leading-7 text-slate-800 sm:text-base">No online payment gateway. Checkout continues through WhatsApp.</p>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4 pb-4">
+        <div className="flex flex-col gap-3 pb-4 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-forest-900">Highlights</p>
-            <h2 className="mt-2 text-2xl font-semibold text-slate-950 sm:text-3xl">Shop the clean Plant Orbit-inspired layout</h2>
+            <h2 className="mt-2 text-xl font-semibold text-slate-950 sm:text-3xl">Curated categories for a premium plant-shopping feel</h2>
           </div>
           <button type="button" onClick={scrollToProducts} className="hidden items-center gap-2 rounded-full border border-forest-900/15 px-4 py-2 text-sm font-medium text-forest-900 transition hover:bg-forest-900 hover:text-white sm:flex">
             Explore plants
@@ -176,41 +183,50 @@ export function StorefrontApp() {
           </button>
         </div>
 
-        <div className="flex gap-4 overflow-x-auto pb-2">
+        <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 sm:gap-4">
           {categoryHighlights.map((item) => (
-            <button key={item.label} type="button" onClick={() => setSelectedCategory(item.category)} className="flex min-w-[108px] flex-col items-center gap-3 rounded-3xl px-1 py-1 text-center transition hover:-translate-y-0.5">
-              <span className="grid h-24 w-24 place-items-center overflow-hidden rounded-full border-4 border-white shadow-[0_12px_30px_rgba(17,17,17,0.12)] ring-1 ring-black/10">
-                <img src={item.imageUrl} alt={item.label} className="h-full w-full object-cover" />
+            <button key={item.label} type="button" onClick={() => setSelectedCategory(item.category)} className="group flex min-w-[96px] flex-col items-center gap-2 rounded-[1.5rem] px-1 py-1 text-center transition hover:-translate-y-1 sm:min-w-[112px] sm:gap-3 sm:rounded-[1.75rem]">
+              <span className="grid h-20 w-20 place-items-center overflow-hidden rounded-full border-4 border-white shadow-[0_12px_30px_rgba(17,17,17,0.12)] ring-1 ring-black/10 sm:h-24 sm:w-24">
+                <img src={item.imageUrl} alt={item.label} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
               </span>
-              <span className="text-sm font-medium text-slate-800">{item.label}</span>
+              <span className="text-xs font-medium text-slate-800 transition group-hover:text-forest-900 sm:text-sm">{item.label}</span>
             </button>
           ))}
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-        <div className="grid gap-5 rounded-[2rem] border border-black/5 bg-cream p-4 shadow-soft lg:grid-cols-[1.2fr_0.8fr] lg:p-5">
-          <div className="relative min-h-[480px] overflow-hidden rounded-[1.75rem] bg-slate-200">
-            <img src={heroImage} alt="Elegant home interior with green plants" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-r from-white/35 via-white/8 to-transparent" />
-            <div className="absolute left-5 top-5 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-forest-900 shadow-sm backdrop-blur">
+        <div className="grid gap-4 rounded-[2.5rem] border border-white/70 bg-gradient-to-br from-cream via-white to-forest-900/5 p-3 shadow-[0_25px_80px_rgba(17,17,17,0.10)] lg:grid-cols-[1.35fr_0.65fr] lg:gap-5 lg:p-5">
+          <div className="relative min-h-[340px] overflow-hidden rounded-[2rem] bg-slate-200 sm:min-h-[520px]">
+            <img src={heroImage} alt="Elegant home interior with green plants" loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.72),transparent_28%),linear-gradient(90deg,rgba(255,255,255,0.52),rgba(255,255,255,0.1))]" />
+            <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/88 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-forest-900 shadow-sm backdrop-blur sm:left-5 sm:top-5 sm:px-4 sm:text-xs sm:tracking-[0.3em]">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
               Fresh arrivals
             </div>
-            <div className="absolute bottom-5 left-5 max-w-lg rounded-[1.75rem] border border-white/40 bg-white/75 p-5 shadow-[0_20px_60px_rgba(17,17,17,0.12)] backdrop-blur-xl sm:p-7">
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-forest-900">Bring nature home</p>
-              <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">Bring nature home</h1>
-              <p className="mt-4 max-w-md text-base leading-7 text-slate-700">Beautiful indoor, outdoor, fruit, and flowering plants for everyday homes in Sahibganj.</p>
-              <button type="button" onClick={scrollToProducts} className="mt-6 inline-flex items-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:scale-[1.02] hover:bg-forest-900">
-                Shop Now
-                <ChevronRight className="h-4 w-4" />
-              </button>
+            <div className="absolute bottom-4 left-4 right-4 max-w-lg rounded-[1.5rem] border border-white/45 bg-white/78 p-4 shadow-[0_24px_70px_rgba(17,17,17,0.14)] backdrop-blur-xl sm:bottom-5 sm:left-5 sm:right-auto sm:rounded-[2rem] sm:p-7">
+              <div className="inline-flex items-center gap-2 rounded-full bg-forest-900 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-white sm:text-[11px] sm:tracking-[0.28em]">
+                Premium nursery
+              </div>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.3em] text-forest-900 sm:mt-4 sm:text-sm sm:tracking-[0.35em]">Bring nature home</p>
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:mt-4 sm:text-5xl">Bring nature home</h1>
+              <p className="mt-3 max-w-md text-sm leading-6 text-slate-700 sm:mt-4 sm:text-base sm:leading-7">Beautiful indoor, outdoor, fruit, and flowering plants for everyday homes in Sahibganj.</p>
+              <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-3">
+                <button type="button" onClick={scrollToProducts} className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-forest-900 sm:px-6">
+                  Shop Now
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+                <span className="rounded-full border border-black/10 bg-white/80 px-3 py-3 text-xs font-medium text-slate-700 shadow-sm sm:px-4 sm:text-sm">
+                  COD available
+                </span>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-[1.75rem] bg-white p-5 shadow-sm">
+          <div className="flex flex-col gap-4 rounded-[2rem] bg-white p-4 shadow-sm sm:p-5">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.3em] text-forest-900">Why customers choose us</p>
-              <h2 className="mt-2 text-2xl font-semibold text-slate-950">Simple ordering, secure packaging, COD delivery</h2>
+              <h2 className="mt-2 text-xl font-semibold text-slate-950 sm:text-2xl">Simple ordering, secure packaging, COD delivery</h2>
             </div>
 
             <div className="grid gap-3">
@@ -219,14 +235,16 @@ export function StorefrontApp() {
                 'Fast mobile-first checkout with WhatsApp order confirmation.',
                 'Responsive layout inspired by premium plant nursery storefronts.',
               ].map((point) => (
-                <div key={point} className="flex items-start gap-3 rounded-2xl bg-forest-900/5 p-4 text-sm text-slate-700">
-                  <Sparkles className="mt-0.5 h-5 w-5 text-forest-900" />
-                  <span>{point}</span>
+                <div key={point} className="flex items-start gap-3 rounded-2xl border border-black/5 bg-gradient-to-r from-forest-900/5 to-white p-3 text-sm text-slate-700 shadow-sm sm:p-4">
+                  <span className="mt-0.5 grid h-8 w-8 place-items-center rounded-full bg-forest-900 text-white shadow-[0_8px_20px_rgba(26,54,20,0.18)] sm:h-9 sm:w-9">
+                    <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  </span>
+                  <span className="pt-1 leading-6">{point}</span>
                 </div>
               ))}
             </div>
 
-            <button type="button" onClick={() => setCartOpen(true)} className="mt-auto inline-flex items-center justify-center gap-2 rounded-full border border-forest-900/15 bg-forest-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-950">
+            <button type="button" onClick={() => setCartOpen(true)} className="mt-auto inline-flex items-center justify-center gap-2 rounded-full border border-forest-900/15 bg-gradient-to-r from-forest-900 to-forest-800 px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_30px_rgba(26,54,20,0.18)] transition hover:-translate-y-0.5 hover:from-slate-950 hover:to-forest-900">
               View cart
               <ShoppingCart className="h-4 w-4" />
             </button>
@@ -235,13 +253,13 @@ export function StorefrontApp() {
       </section>
 
       <section id="products" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 rounded-[2rem] bg-white p-4 shadow-soft sm:p-6">
+        <div className="flex flex-col gap-4 rounded-[2.25rem] border border-white/70 bg-white p-3 shadow-[0_24px_70px_rgba(17,17,17,0.10)] sm:p-6">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.3em] text-forest-900">Catalog</p>
-              <h2 className="mt-2 text-3xl font-semibold text-slate-950">Affordable picks for home, balcony, and garden</h2>
+              <h2 className="mt-2 text-2xl font-semibold text-slate-950 sm:text-3xl">Affordable picks for home, balcony, and garden</h2>
             </div>
-            <div className="flex w-full max-w-lg items-center gap-3 rounded-full border border-black/10 bg-forest-900/5 px-4 py-3">
+            <div className="flex w-full max-w-lg items-center gap-3 rounded-3xl border border-black/10 bg-gradient-to-r from-forest-900/5 via-white to-cream px-4 py-3 shadow-sm sm:rounded-full">
               <Search className="h-4 w-4 text-slate-500" />
               <input
                 ref={searchRef}
@@ -254,13 +272,13 @@ export function StorefrontApp() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {(['All', ...navigationCategories] as const).map((category) => (
               <button
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition ${selectedCategory === category ? 'bg-forest-900 text-white' : 'bg-forest-900/5 text-slate-700 hover:bg-forest-900/10'}`}
+                className={`whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium transition sm:px-4 sm:text-sm ${selectedCategory === category ? 'bg-forest-900 text-white' : 'bg-forest-900/5 text-slate-700 hover:bg-forest-900/10'}`}
               >
                 {category}
               </button>
@@ -269,20 +287,21 @@ export function StorefrontApp() {
 
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {filteredPlants.map((plant) => (
-              <article key={plant.id} className="group overflow-hidden rounded-[1.75rem] border border-black/5 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <img src={plant.imageUrl} alt={plant.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                  <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest-900 backdrop-blur">
+              <article key={plant.id} className="group overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-[0_16px_45px_rgba(17,17,17,0.08)] transition hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(17,17,17,0.12)]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                  <img src={plant.imageUrl} alt={plant.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold text-forest-900 backdrop-blur sm:text-xs">
                     {plant.category}
                   </div>
+                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/35 to-transparent" />
                 </div>
-                <div className="space-y-4 p-5">
+                <div className="space-y-4 p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="text-xl font-semibold text-slate-950">{plant.name}</h3>
-                      <p className="mt-1 text-sm text-slate-600">{plant.description || 'Healthy plant delivered with secure packaging.'}</p>
+                      <h3 className="text-lg font-semibold text-slate-950 sm:text-xl">{plant.name}</h3>
+                      <p className="mt-1 text-sm leading-6 text-slate-600">{plant.description || 'Healthy plant delivered with secure packaging.'}</p>
                     </div>
-                    <div className="flex items-center gap-1 rounded-full bg-forest-900/5 px-3 py-1 text-sm font-semibold text-forest-900">
+                    <div className="flex items-center gap-1 rounded-full bg-forest-900/5 px-3 py-1 text-sm font-semibold text-forest-900 ring-1 ring-forest-900/10">
                       <IndianRupee className="h-4 w-4" />
                       {plant.price}
                     </div>
@@ -291,7 +310,7 @@ export function StorefrontApp() {
                   <button type="button" onClick={() => {
                     addToCart(plant);
                     setCartOpen(true);
-                  }} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-forest-900">
+                  }} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-slate-950 to-forest-900 px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(26,54,20,0.18)] transition hover:-translate-y-0.5 hover:from-forest-900 hover:to-forest-800">
                     Add to cart
                     <Plus className="h-4 w-4" />
                   </button>
@@ -319,8 +338,8 @@ export function StorefrontApp() {
         </div>
       </section>
 
-      <button type="button" onClick={() => window.open('https://wa.me/916204007037', '_blank')} className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-emerald-500 text-white shadow-[0_16px_40px_rgba(16,185,129,0.45)] transition hover:scale-105" aria-label="Chat on WhatsApp">
-        <MessageCircle className="h-7 w-7" />
+      <button type="button" onClick={() => window.open('https://wa.me/916204007037', '_blank')} className="fixed bottom-4 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-[0_16px_40px_rgba(16,185,129,0.45)] transition hover:scale-105 sm:bottom-5 sm:right-5 sm:h-14 sm:w-14" aria-label="Chat on WhatsApp">
+        <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7" />
       </button>
 
       {cartOpen ? <div className="fixed inset-0 z-50 bg-black/35" onClick={() => setCartOpen(false)} /> : null}
