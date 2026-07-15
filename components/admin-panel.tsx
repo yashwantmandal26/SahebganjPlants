@@ -1,0 +1,380 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth';
+import { addDoc, collection, deleteDoc, doc, onSnapshot, orderBy, query, updateDoc } from 'firebase/firestore';
+import { LogIn, LogOut, Plus, Pencil, Trash2, Upload, Shield, ImageIcon } from 'lucide-react';
+
+import { compressImageToUnder200KB, fileToDataUrl } from '@/lib/image';
+import { auth, db, isFirebaseConfigured } from '@/lib/firebase';
+import { navigationCategories } from '@/lib/demo-data';
+import type { PlantCategory, PlantProduct } from '@/lib/types';
+
+const emptyForm = {
+  name: '',
+  price: '',
+  category: 'Indoor plants' as PlantCategory,
+  imageFile: null as File | null,
+};
+
+export function AdminPanel() {
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authError, setAuthError] = useState('');
+  const [plants, setPlants] = useState<PlantProduct[]>([]);
+  const [form, setForm] = useState(emptyForm);
+  const [editingPlant, setEditingPlant] = useState<PlantProduct | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [savingError, setSavingError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
+
+  useEffect(() => {
+    if (!auth) {
+      setAuthLoading(false);
+      return;
+    }
+
+    return onAuthStateChanged(auth, (user) => {
+      setCurrentUser(user);
+      setAuthLoading(false);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!currentUser || !db) {
+      setPlants([]);
+      return;
+    }
+
+    const plantsQuery = query(collection(db, 'plants'), orderBy('name', 'asc'));
+    return onSnapshot(plantsQuery, (snapshot) => {
+      setPlants(
+        snapshot.docs.map((document) => ({
+          id: document.id,
+          name: document.data().name ?? '',
+          price: Number(document.data().price ?? 0),
+          category: (document.data().category ?? 'Indoor plants') as PlantCategory,
+          imageUrl: document.data().imageUrl ?? '',
+          description: document.data().description ?? '',
+        })),
+      );
+    });
+  }, [currentUser]);
+
+  const resetForm = () => {
+    setForm(emptyForm);
+    setEditingPlant(null);
+    setSavingError('');
+  };
+
+  const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!auth) {
+      setAuthError('Add Firebase environment variables first.');
+      return;
+    }
+
+    setAuthError('');
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : 'Sign in failed.');
+    }
+  };
+
+  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setForm((current) => ({ ...current, imageFile: event.target.files?.[0] ?? null }));
+  };
+
+  const prepareImage = async (file: File) => {
+    const compressed = await compressImageToUnder200KB(file);
+    const imageUrl = await fileToDataUrl(compressed);
+    return { imageUrl };
+  };
+
+  const handleSave = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!db) {
+      setSavingError('Firebase Firestore is not configured.');
+      return;
+    }
+
+    setSaving(true);
+    setSavingError('');
+    setSuccessMessage('');
+
+    try {
+      let imageUrl = editingPlant?.imageUrl ?? '';
+
+      if (form.imageFile) {
+        const uploaded = await prepareImage(form.imageFile);
+        imageUrl = uploaded.imageUrl;
+      }
+
+      if (!imageUrl) {
+        throw new Error('Please upload a product image.');
+      }
+
+      const payload = {
+        name: form.name.trim(),
+        price: Number(form.price),
+        category: form.category,
+        imageUrl,
+        description: `${form.category} plant from SahebjanjPlants`,
+      };
+
+      if (editingPlant) {
+        await updateDoc(doc(db, 'plants', editingPlant.id), payload);
+        setSuccessMessage('Plant updated successfully.');
+      } else {
+        await addDoc(collection(db, 'plants'), payload);
+        setSuccessMessage('Plant added successfully.');
+      }
+
+      resetForm();
+    } catch (error) {
+      setSavingError(error instanceof Error ? error.message : 'Unable to save plant.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleEdit = (plant: PlantProduct) => {
+    setEditingPlant(plant);
+    setForm({
+      name: plant.name,
+      price: String(plant.price),
+      category: plant.category,
+      imageFile: null,
+    });
+    setSavingError('');
+    setSuccessMessage('');
+  };
+
+  const handleDelete = async (plant: PlantProduct) => {
+    if (!db) {
+      return;
+    }
+
+    const shouldDelete = window.confirm(`Delete ${plant.name}?`);
+    if (!shouldDelete) {
+      return;
+    }
+
+    await deleteDoc(doc(db, 'plants', plant.id));
+  };
+
+  if (authLoading) {
+    return <div className="min-h-screen bg-white px-4 py-16 text-center text-slate-600">Loading admin panel...</div>;
+  }
+
+  if (!isFirebaseConfigured() || !auth || !db) {
+    return (
+      <main className="min-h-screen bg-white px-4 py-10 text-slate-950 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl rounded-[2rem] border border-black/5 bg-forest-900 p-8 text-white shadow-soft">
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-white/70">Admin setup</p>
+          <h1 className="mt-3 text-4xl font-semibold">Firebase configuration is required.</h1>
+          <p className="mt-4 max-w-2xl text-white/80">Set the Firebase environment variables for Auth and Firestore to enable the protected admin route and product CRUD.</p>
+          <div className="mt-6 rounded-3xl bg-white/10 p-5 text-sm leading-7 text-white/90">
+            <p>Required variables:</p>
+            <p>NEXT_PUBLIC_FIREBASE_API_KEY</p>
+            <p>NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN</p>
+            <p>NEXT_PUBLIC_FIREBASE_PROJECT_ID</p>
+            <p>NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID</p>
+            <p>NEXT_PUBLIC_FIREBASE_APP_ID</p>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (!currentUser) {
+    return (
+      <main className="min-h-screen bg-white px-4 py-10 text-slate-950 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <section className="rounded-[2rem] bg-forest-900 p-8 text-white shadow-soft">
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-white/70">Protected route</p>
+            <h1 className="mt-4 text-4xl font-semibold tracking-tight">SahebjanjPlants Admin</h1>
+            <p className="mt-4 max-w-xl text-white/80">Sign in with Firebase Email/Password Authentication to manage the nursery catalog, compress uploads under 200KB, and publish plant listings to Firestore.</p>
+            <div className="mt-8 grid gap-3 text-sm text-white/80 sm:grid-cols-2">
+              {['Mobile-friendly dashboard', 'Firestore collection: plants', 'Image compression before save', 'WhatsApp-first storefront sync'].map((item) => (
+                <div key={item} className="rounded-2xl bg-white/10 p-4">{item}</div>
+              ))}
+            </div>
+          </section>
+
+          <section className="rounded-[2rem] border border-black/5 bg-white p-8 shadow-soft">
+            <div className="flex items-center gap-3 text-forest-900">
+              <Shield className="h-6 w-6" />
+              <p className="text-sm font-semibold uppercase tracking-[0.3em]">Admin login</p>
+            </div>
+            <h2 className="mt-4 text-3xl font-semibold text-slate-950">Welcome back</h2>
+            <p className="mt-2 text-slate-600">Use your Firebase admin credentials to continue.</p>
+            <form onSubmit={handleLogin} className="mt-6 space-y-4">
+              <label className="block space-y-2 text-sm font-medium text-slate-800">
+                Email
+                <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" required className="w-full rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-forest-900" />
+              </label>
+              <label className="block space-y-2 text-sm font-medium text-slate-800">
+                Password
+                <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" required className="w-full rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-forest-900" />
+              </label>
+              {authError ? <p className="text-sm text-rose-600">{authError}</p> : null}
+              <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-950">
+                <LogIn className="h-4 w-4" />
+                Sign in
+              </button>
+            </form>
+          </section>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="min-h-screen bg-white px-4 py-6 text-slate-950 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <header className="flex flex-col gap-4 rounded-[2rem] border border-black/5 bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-forest-900">Protected dashboard</p>
+            <h1 className="mt-2 text-3xl font-semibold">Plant inventory manager</h1>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" onClick={() => auth && signOut(auth)} className="inline-flex items-center gap-2 rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-black/5">
+              <LogOut className="h-4 w-4" />
+              Sign out
+            </button>
+          </div>
+        </header>
+
+        <section className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="rounded-[1.75rem] bg-forest-900 p-5 text-white shadow-soft">
+            <p className="text-sm uppercase tracking-[0.3em] text-white/70">Products</p>
+            <h2 className="mt-3 text-4xl font-semibold">{plants.length}</h2>
+          </div>
+          <div className="rounded-[1.75rem] border border-black/5 bg-white p-5 shadow-soft">
+            <p className="text-sm uppercase tracking-[0.3em] text-forest-900">Categories</p>
+            <h2 className="mt-3 text-4xl font-semibold text-slate-950">{navigationCategories.length}</h2>
+          </div>
+          <div className="rounded-[1.75rem] border border-black/5 bg-white p-5 shadow-soft">
+            <p className="text-sm uppercase tracking-[0.3em] text-forest-900">Upload rule</p>
+            <h2 className="mt-3 text-2xl font-semibold text-slate-950">Images compressed under 200KB</h2>
+          </div>
+        </section>
+
+        <section className="mt-6 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+          <form onSubmit={handleSave} className="rounded-[2rem] border border-black/5 bg-white p-6 shadow-soft">
+            <div className="flex items-center gap-3">
+              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-forest-900 text-white">
+                <Plus className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-forest-900">{editingPlant ? 'Edit plant' : 'Add product'}</p>
+                <h2 className="mt-1 text-2xl font-semibold text-slate-950">{editingPlant ? 'Update catalog item' : 'Create a new product listing'}</h2>
+              </div>
+            </div>
+
+            <div className="mt-6 grid gap-4">
+              <label className="space-y-2 text-sm font-medium text-slate-800">
+                Name
+                <input value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} required className="w-full rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-forest-900" />
+              </label>
+              <label className="space-y-2 text-sm font-medium text-slate-800">
+                Price
+                <input value={form.price} onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))} type="number" min="1" required className="w-full rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-forest-900" />
+              </label>
+              <label className="space-y-2 text-sm font-medium text-slate-800">
+                Category
+                <select value={form.category} onChange={(event) => setForm((current) => ({ ...current, category: event.target.value as PlantCategory }))} className="w-full rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-forest-900">
+                  {navigationCategories.map((category) => (
+                    <option key={category} value={category}>{category}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="space-y-2 text-sm font-medium text-slate-800">
+                Image upload
+                <div className="rounded-2xl border border-dashed border-black/15 bg-forest-900/5 p-4">
+                  <input type="file" accept="image/*" onChange={handleImageChange} className="w-full text-sm text-slate-700" />
+                  <p className="mt-2 text-xs text-slate-500">The selected image will be compressed and saved directly in Firestore as a data URL.</p>
+                </div>
+              </label>
+            </div>
+
+            {savingError ? <p className="mt-4 text-sm text-rose-600">{savingError}</p> : null}
+            {successMessage ? <p className="mt-4 text-sm text-emerald-600">{successMessage}</p> : null}
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-forest-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-950 disabled:cursor-not-allowed disabled:opacity-70">
+                <Upload className="h-4 w-4" />
+                {saving ? 'Saving...' : editingPlant ? 'Update product' : 'Add product'}
+              </button>
+              {editingPlant ? (
+                <button type="button" onClick={resetForm} className="rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-black/5">
+                  Cancel edit
+                </button>
+              ) : null}
+            </div>
+          </form>
+
+          <section className="rounded-[2rem] border border-black/5 bg-white p-6 shadow-soft">
+            <div className="flex items-center gap-3">
+              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-forest-900/10 text-forest-900">
+                <ImageIcon className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-forest-900">Inventory</p>
+                <h2 className="mt-1 text-2xl font-semibold text-slate-950">All plants in Firestore</h2>
+              </div>
+            </div>
+
+            <div className="mt-6 overflow-x-auto">
+              <table className="min-w-full border-separate border-spacing-y-3 text-left">
+                <thead>
+                  <tr className="text-xs uppercase tracking-[0.25em] text-slate-500">
+                    <th className="px-4">Plant</th>
+                    <th className="px-4">Category</th>
+                    <th className="px-4">Price</th>
+                    <th className="px-4">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {plants.map((plant) => (
+                    <tr key={plant.id} className="rounded-3xl bg-forest-900/5 align-middle">
+                      <td className="rounded-l-3xl px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          <img src={plant.imageUrl} alt={plant.name} className="h-12 w-12 rounded-2xl object-cover" />
+                          <div>
+                            <p className="font-semibold text-slate-950">{plant.name}</p>
+                            <p className="text-xs text-slate-500">plants/{plant.id}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-sm text-slate-700">{plant.category}</td>
+                      <td className="px-4 py-3 text-sm font-semibold text-slate-950">₹{plant.price}</td>
+                      <td className="rounded-r-3xl px-4 py-3">
+                        <div className="flex gap-2">
+                          <button type="button" onClick={() => handleEdit(plant)} className="inline-flex items-center gap-2 rounded-full border border-black/10 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-white">
+                            <Pencil className="h-3.5 w-3.5" />
+                            Edit
+                          </button>
+                          <button type="button" onClick={() => handleDelete(plant)} className="inline-flex items-center gap-2 rounded-full border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50">
+                            <Trash2 className="h-3.5 w-3.5" />
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+
+              {plants.length === 0 ? <div className="rounded-3xl border border-dashed border-black/10 p-8 text-center text-slate-600">No plants yet. Add your first product above.</div> : null}
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+  );
+}
