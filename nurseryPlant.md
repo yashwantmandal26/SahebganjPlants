@@ -6,7 +6,7 @@ The design must closely replicate the provided reference UI.
 - **Colors:** White background, dark green accents (#1A3614), and black text. Clean, modern, and highly mobile-responsive.
 - **Top Announcement Bar:** Dark green background with white text (e.g., "🌱 Secure Packaging | Fast Delivery").
 - **Header:** 
-  - Left: Contact number (+91 6204007037)
+  - Left: Contact number (+91 XXXXX XXXXX)
   - Center: Text-based clean logo "SahebjanjPlants"
   - Right: Search icon, User profile icon, and Cart icon (with badge).
 - **Navigation Menu:** Horizontal list of categories (Indoor plants, Outdoor, Fruit plants, Flower plants).
@@ -25,7 +25,7 @@ The design must closely replicate the provided reference UI.
   - Only Cash on Delivery (COD) is supported.
   - Create a checkout form collecting User Name and Address.
   - Implement a `handleCheckout` function that concatenates the cart items, total price (including delivery), customer name, and address into a clean, emoji-formatted string.
-  - Redirect the user to WhatsApp using: `window.open('https://wa.me/916204007037?text=' + encodeURIComponent(orderMessage), '_blank')`.
+  - Redirect the user to WhatsApp using: `window.open('https://wa.me/91XXXXXXXXXX?text=' + encodeURIComponent(orderMessage), '_blank')`.
 
 ## 3. Admin Panel & Firebase (Client Facing)
 - **Protected Route:** Create a `/admin` route protected by Firebase Email/Password Authentication.

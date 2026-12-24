@@ -87,7 +87,7 @@ export function StorefrontApp() {
       '📍 Delivery area: Sahibganj only',
     ].join('\n');
 
-    window.open('https://wa.me/916204007037?text=' + encodeURIComponent(orderMessage), '_blank');
+    window.open('https://wa.me/91XXXXXXXXXX?text=' + encodeURIComponent(orderMessage), '_blank');
   };
 
   return (
@@ -105,7 +105,7 @@ export function StorefrontApp() {
             <span className="grid h-8 w-8 place-items-center rounded-full bg-forest-900 text-white shadow-[0_10px_20px_rgba(26,54,20,0.18)]">
               <PhoneCall className="h-4 w-4" />
             </span>
-            <span className="font-medium">+91 6204007037</span>
+            <span className="font-medium">+91 XXXXX XXXXX</span>
           </div>
 
           <button type="button" onClick={scrollToProducts} className="display-font flex items-center gap-2 text-lg font-semibold tracking-tight text-forest-900 md:mx-auto md:gap-3 md:text-2xl">
@@ -338,7 +338,7 @@ export function StorefrontApp() {
         </div>
       </section>
 
-      <button type="button" onClick={() => window.open('https://wa.me/916204007037', '_blank')} className="fixed bottom-4 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-[0_16px_40px_rgba(16,185,129,0.45)] transition hover:scale-105 sm:bottom-5 sm:right-5 sm:h-14 sm:w-14" aria-label="Chat on WhatsApp">
+      <button type="button" onClick={() => window.open('https://wa.me/91XXXXXXXXXX', '_blank')} className="fixed bottom-4 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-[0_16px_40px_rgba(16,185,129,0.45)] transition hover:scale-105 sm:bottom-5 sm:right-5 sm:h-14 sm:w-14" aria-label="Chat on WhatsApp">
         <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7" />
       </button>
 
